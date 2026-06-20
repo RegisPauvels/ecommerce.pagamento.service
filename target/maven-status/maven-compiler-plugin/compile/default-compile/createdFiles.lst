@@ -1,0 +1,6 @@
+br\edu\utfpr\td\tsi\ecommerce\pagamento\service\RabbitMqDemoApplication.class
+br\edu\utfpr\td\tsi\ecommerce\pagamento\service\Listener.class
+br\edu\utfpr\td\tsi\ecommerce\pagamento\service\modelo\Endereco.class
+br\edu\utfpr\td\tsi\ecommerce\pagamento\service\modelo\PedidoProcessamentoPagamento.class
+br\edu\utfpr\td\tsi\ecommerce\pagamento\service\modelo\Produto.class
+br\edu\utfpr\td\tsi\ecommerce\pagamento\service\Publisher.class
