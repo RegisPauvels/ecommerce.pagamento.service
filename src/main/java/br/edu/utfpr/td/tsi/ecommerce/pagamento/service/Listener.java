@@ -25,24 +25,23 @@ public class Listener {
         long deliveryTag = message.getMessageProperties().getDeliveryTag();
 
         try {
-            // Condição de pagamento recusado
-            if ("123456".equals(pedido.getNumeroCartaoCredito())) {
+            
+            if (pedido.getNumeroCartaoCredito().startsWith("-")) {
                 System.out.println("Pagamento recusado, enviando para DLQ: " + in);
-                channel.basicReject(deliveryTag, false); // envia direto para DLQ
+                channel.basicReject(deliveryTag, false); 
                 return;
             }
 
-            // Processamento normal
             publisher.mandarEmail("Pagamento aprovado");
             publisher.atualizarEstoque(pedido);
             publisher.emitirNotaFiscal(pedido);
             publisher.entregar(pedido);
 
-            channel.basicAck(deliveryTag, false); // confirma sucesso
+            channel.basicAck(deliveryTag, false);
 
         } catch (Exception e) {
             System.out.println("Erro ao processar pagamento, enviando para DLQ: " + e.getMessage());
-            channel.basicReject(deliveryTag, false); // envia direto para DLQ
+            channel.basicReject(deliveryTag, false); 
         }
     }
 }

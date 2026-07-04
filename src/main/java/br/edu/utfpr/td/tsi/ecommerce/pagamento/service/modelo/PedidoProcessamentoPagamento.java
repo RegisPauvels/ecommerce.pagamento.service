@@ -2,11 +2,23 @@ package br.edu.utfpr.td.tsi.ecommerce.pagamento.service.modelo;
 
 
 public class PedidoProcessamentoPagamento {
+	
+	
 
 	private Endereco endereco;
 	private Produto produto;
 	private String numeroCartaoCredito;
 	private int quantidade;
+
+	private String compraId;
+	
+	public String getCompraId() {
+		return compraId;
+	}
+
+	public void setCompraId(String compraId) {
+		this.compraId = compraId;
+	}
 
 	public Endereco getEndereco() {
 		return endereco;
